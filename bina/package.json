@@ -1,0 +1,20 @@
+{
+  "name": "bina",
+  "version": "1.0.0",
+  "description": "Bina sakinləri üçün blok-blok mesajlaşma sistemi",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node --no-warnings server.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "socket.io": "^4.8.4"
+  }
+}
