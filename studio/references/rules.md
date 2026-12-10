@@ -54,7 +54,12 @@ Since 2 Dec 2026 Meta stops recommending realistic AI content posted without an 
 - Canvas 1080×1350 (4:5). Rendered at 2× = 2160×2700.
 - Photo fills the top 860 px. A 2 px white line separates it from the panel below.
 - Panel (860→1350) holds only the headline:
-  - Its colour comes from the photo's dominant saturated hue, so it varies per post: purple, green, red, brown…
+  - Its colour comes from the fixed texmedia panel rotation (approved by Orxan 10 Dec 2026, so the page looks colourful and never like Tech Fokus):
+    bordo (122,20,38) → zeytun (66,88,20) → moruq (140,22,74) → meşə yaşılı (24,96,40) → kərpic-narıncı (156,58,18) → back to bordo.
+    - Pass it as `panel=`. Read the last used colour name from the media repo file `state/texmedia_panel.txt`, take the NEXT one,
+      and after publishing write the new name there (commit + push). Singles, hot news and the 100-topic carousel share this one rotation.
+    - Never two texmedia posts in a row with the same colour. Never blue, teal or purple panels on texmedia: those belong to Tech Fokus
+      (royal blue 18,52,132 / teal 0,96,98 / deep purple 78,24,122).
   - It fades to near-black at the bottom.
 - Big "zoom/paparazzi" circle, top-left:
   - 520 px diameter, centre ≈(190, 320). It bleeds off the left edge.
@@ -93,7 +98,7 @@ Since 2 Dec 2026 Meta stops recommending realistic AI content posted without an 
   1. Cover: tag = series/category, e.g. "Texnologiya tarixi". Headline = topic title. One-line subline.
   2. 4–5 item slides: tag = "1-ci səhv", "2-ci səhv"… (the ordinal word fits the topic). Headline = item title. Subline = one full sentence ending with a period, max 2 lines, no dash.
   3. Last slide: tag "Son slayd". A big question. Subline "Postu saxla, dostuna göndər və şərhdə şirkətin adını yaz."
-- ONE fixed panel colour for the whole carousel. #1 used deep indigo (40,44,112).
+- ONE panel colour for the whole carousel: the next colour of the texmedia panel rotation (section 1). Older carousels (#1 indigo) predate this rule.
 - Footer right:
   - Yellow "Sağa sürüşdür  →  n/N" on every slide except the last, which shows "@texmedia.az".
   - Pass it as `nav`. It replaces the niche label.
