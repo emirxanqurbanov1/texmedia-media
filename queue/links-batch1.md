@@ -5,6 +5,8 @@ Before writing a credit, open the link and read the caption: if the page credits
 CREDIT RULE (Orxan, 11 Dec 2026): NEVER use the @ sign — plain names only, e.g. "Video: denischeripko0 via UNILAD Tech".
 SOURCING RULES (Orxan, 11 Dec 2026, batch 1 was too boring): from batch 2 on only big Turkish tech pages (Instagram/TikTok) and Azerbaijani
 pages like Tedroid; skip each page's latest ~60-70 posts; watch every video before choosing; no talking videos, no space/drone/face/home-made filler.
+EVERGREEN ONLY: no dated news (old unveilings/launches/"new" inventions, e.g. "new Tesla Roadster unveiled").
+FOREIGN TEXT: crop out English/foreign on-screen text; if cropping loses key parts, erase/cover it instead.
 NO-REPEAT RULE: every new batch (links-batch2.md, 3 …) must not contain any link or video from earlier batches.
 
 | # | Views | Topic | Link |
