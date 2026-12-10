@@ -2,6 +2,8 @@
 Use to match the videos he sends to their source and to write the credit line.
 Before writing a credit, open the link and read the caption: if the page credits an original creator
 (e.g. "TT/xxx", "@xxx", "via"), credit that creator first and the page second.
+CREDIT RULE (Orxan, 11 Dec 2026): NEVER use the @ sign — plain names only, e.g. "Video: denischeripko0 via UNILAD Tech".
+NO-REPEAT RULE: every new batch (links-batch2.md, 3 …) must not contain any link or video from earlier batches.
 
 | # | Views | Topic | Link |
 |---|---|---|---|
