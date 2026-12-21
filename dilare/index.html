@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dilarənin yolu</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dilarənin yolu">
+<meta name="theme-color" content="#8e1d4f">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff3ef,#1c1117);--card:light-dark(#ffffff,#2a1a22);--ink:light-dark(#2b1520,#f7e8ee);--mute:light-dark(#7a5a68,#c3a5b2);
+--berry:light-dark(#8e1d4f,#a52a62);--berry2:light-dark(#6d1239,#5a1434);--coral:#ff6b4a;--water:light-dark(#1a8aa0,#3fb6cc);--line:light-dark(#f0d9df,#43303a);--ok:light-dark(#1f8a5b,#4cc48a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{margin:0;line-height:1.1}
+h2{font-size:20px;font-weight:800;margin-bottom:10px}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:10px 16px;font-weight:700}
+button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+input{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+header.top{background:var(--berry);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 0 0}
+header.top .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header.top h1{font-size:22px;font-weight:800}
+.date{font-size:13px;opacity:.85}
+.gear{background:rgba(255,255,255,.15);color:#fff;padding:8px 14px;font-size:14px}
+.hero{background:var(--berry);color:#fff;padding:14px 0 22px}
+.greet{font-size:30px;font-weight:800;line-height:1.08;margin:6px 0 10px}
+.motd{font-size:17px;line-height:1.5;background:rgba(255,255,255,.12);border-radius:18px;padding:14px 16px}
+.motd small{display:block;font-size:13px;opacity:.8;margin-bottom:4px;font-weight:600}
+.route{background:var(--berry2);color:#fff;padding:10px 0 16px}
+.route svg{width:100%;max-width:720px;display:block;margin:0 auto}
+.route p{margin:4px 0 0;font-size:15px}
+.route b{color:#ffd2c7}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0}
+.stat{background:var(--card);border-radius:16px;padding:10px 8px;text-align:center}
+.stat b{display:block;font-size:20px;font-weight:800}
+.stat span{font-size:13px;color:var(--mute)}
+.card{background:var(--card);border-radius:22px;padding:18px;margin:14px 0;box-shadow:0 1px 0 var(--line)}
+.card p{margin:6px 0}
+.clock{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;border-radius:16px;padding:12px 14px;background:light-dark(#ffe4dc,#3a2028);margin:14px 0 0}
+.clock.closed{background:light-dark(#2b1520,#0f080c);color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pri{background:var(--berry);color:#fff}
+.sec{background:light-dark(#f6e3e9,#3b2630);color:var(--ink)}
+.cor{background:var(--coral);color:#fff}
+.reply{margin-top:10px;padding:12px 14px;border-radius:14px;background:light-dark(#fff3ef,#22151b);border-left:4px solid var(--coral);font-size:15px}
+.reply:empty{display:none}
+.glasses{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:10px 0}
+.glass{height:58px;border-radius:8px 8px 14px 14px;border:2px solid var(--water);background:transparent;padding:0;position:relative;overflow:hidden;min-height:0}
+.glass.full::after{content:"";position:absolute;inset:30% 0 0 0;background:var(--water);opacity:.85}
+.wtxt{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.wtxt b{color:var(--water);font-size:22px}
+.rules label{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-weight:600;cursor:pointer}
+.rules label:last-child{border:0}
+.rules input{width:26px;height:26px;min-height:0;accent-color:var(--berry);flex:none}
+.score{font-size:15px;font-weight:700;color:var(--berry)}
+.task{font-size:18px;font-weight:700;margin:6px 0}
+.done{color:var(--ok);font-weight:800}
+.bar{height:14px;border-radius:9px;background:var(--line);overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--coral);border-radius:9px}
+#chart{width:100%;height:230px;display:block}
+.wlist{list-style:none;padding:0;margin:8px 0 0}
+.wlist li{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.wlist button{min-height:36px;padding:4px 10px;background:transparent;color:var(--mute);font-size:14px}
+.inrow{display:flex;gap:8px}
+.inrow input{flex:1}
+.sosbig{width:100%;min-height:150px;border-radius:30px;font-size:26px;font-weight:800;background:var(--coral);color:#fff;line-height:1.2}
+.sosbig small{display:block;font-size:15px;font-weight:600;opacity:.9;margin-top:6px}
+.ring{display:block;margin:6px auto;width:200px;height:200px}
+.sosmsg{font-size:19px;font-weight:700;text-align:center;min-height:90px;margin:10px 0}
+.alts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0;list-style:none;margin:8px 0}
+.alts li{background:light-dark(#fff3ef,#22151b);border-radius:12px;padding:10px;font-size:14px;font-weight:600}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.badge{background:var(--card);border-radius:18px;padding:14px;text-align:center}
+.badge .ic{width:56px;height:56px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;font-size:22px;font-weight:800;background:var(--line);color:var(--mute)}
+.badge.on .ic{background:var(--coral);color:#fff}
+.badge b{display:block;font-size:15px}
+.badge span{font-size:13px;color:var(--mute)}
+.badge .rw{display:block;margin-top:6px;font-size:13px;color:var(--berry);font-weight:700}
+.badge:not(.on){opacity:.65}
+.letter{background:var(--card);border-radius:20px;padding:16px;margin:10px 0;border:2px dashed var(--line)}
+.letter.open{border:2px solid var(--coral)}
+.letter h3{font-size:17px;margin-bottom:6px}
+.letter p{white-space:pre-line;margin:6px 0 0}
+.lock{color:var(--mute);font-size:14px;font-weight:600}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));z-index:5;padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs button{background:transparent;color:var(--mute);border-radius:0;font-size:13px;padding:14px 2px;min-height:60px}
+nav.tabs button.act{color:var(--berry);box-shadow:inset 0 3px 0 var(--berry)}
+nav.tabs button.sos{color:var(--coral)}
+section.view{display:none}section.view.act{display:block}
+.sub{color:var(--mute);font-size:14px}
+.overlay{position:fixed;inset:0;background:rgba(30,10,20,.6);z-index:20;display:none;align-items:flex-end;justify-content:center;padding:16px}
+.overlay.show{display:flex}
+.sheet{background:var(--card);border-radius:26px;padding:22px;max-width:480px;width:100%;max-height:92vh;overflow:auto}
+.sheet h2{font-size:26px;color:var(--berry)}
+.field{margin:12px 0}.field label{display:block;font-weight:700;font-size:14px;margin-bottom:4px}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:16px;font-weight:700;z-index:30;max-width:92vw;text-align:center;display:none}
+.conf{position:fixed;top:-20px;width:10px;height:16px;z-index:40;pointer-events:none;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
+@media(prefers-reduced-motion:reduce){.conf{display:none}}
+@media(max-width:420px){.stat b{font-size:17px}.greet{font-size:26px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap row"><div><h1>Dilarənin yolu</h1><div class="date" id="today"></div></div><button class="gear" id="openSet">Ayarlar</button></div></header>
+
+<div id="warn" class="wrap" style="display:none"><div class="reply" style="margin-top:12px">⚠️ Bu brauzer məlumatları yadda saxlamır, ona görə çıxanda hər şey sıfırlanır. Linki <b>Safari</b> (iPhone) və ya <b>Chrome</b> (Android) ilə aç və ana ekrana oradan əlavə et.</div></div>
+<main>
+<section class="view act" id="v-home">
+  <div class="hero"><div class="wrap"><div class="greet" id="greet">Salam, Dilarə</div><div class="motd"><small>Günün mesajı</small><span id="motd"></span></div></div></div>
+  <div class="route"><div class="wrap"><svg id="route" viewBox="0 0 400 190" aria-label="Bakıdan Parisə səyahət xəritəsi"></svg><p id="routeTxt"></p></div></div>
+  <div class="wrap">
+    <div class="stats" id="stats"></div>
+    <div class="clock" id="clock"></div>
+    <div class="card" id="checkin"></div>
+    <div class="card"><h2>Su</h2><div class="wtxt"><span id="wLabel"></span><b id="wNum"></b></div><div class="glasses" id="glasses"></div><div class="btns"><button class="sec" id="wMinus">− 1 stəkan</button><button class="pri" id="wPlus" style="background:var(--water)">+ 1 stəkan</button></div><div class="reply" id="wMsg"></div></div>
+    <div class="card"><h2>Günün tapşırığı</h2><div class="task" id="task"></div><div class="btns" id="taskBtns"></div></div>
+    <div class="card rules"><h2>Bu günün qaydaları</h2><div id="rules"></div><p class="score" id="score"></p></div>
+  </div>
+</section>
+
+<section class="view" id="v-weight"><div class="wrap">
+  <div class="card"><h2>Bu günün çəkisi</h2><p class="sub">Ən dəqiq nəticə üçün səhər, oyanandan sonra, yeməkdən əvvəl çəkil.</p><div class="inrow"><input id="wIn" type="text" autocomplete="off" inputmode="decimal" step="0.1" min="40" max="250" placeholder="məs. 111.4"><button class="pri" id="wSave">Yadda saxla</button></div><div class="reply" id="wReact"></div></div>
+  <div class="card"><h2>Bu həftə</h2><div id="week"></div></div>
+  <div class="card"><h2>Qrafik</h2><p class="sub">Nöqtələr: hər gün. Qalın xətt: 7 günlük ortalama. Qırıq xətt: həftədə 2 kq hədəfi.</p><svg id="chart"></svg></div>
+  <div class="card"><h2>Ümumi vəziyyət</h2><div id="overall"></div></div>
+  <div class="card"><h2>Qeydlər</h2><ul class="wlist" id="wlist"></ul></div>
+</div></section>
+
+<section class="view" id="v-sos"><div class="wrap">
+  <div id="sosIdle">
+    <div class="card" style="margin-top:18px"><button class="sosbig" id="sosStart">Şirniyyat istəyirəm!<small>Bas, 10 dəqiqə birlikdə dözək</small></button></div>
+    <div class="card"><h2>Qələbələrin</h2><p id="sosStats"></p></div>
+  </div>
+  <div id="sosRun" style="display:none">
+    <div class="card" style="margin-top:18px">
+      <svg class="ring" viewBox="0 0 200 200"><circle cx="100" cy="100" r="86" fill="none" stroke="var(--line)" stroke-width="14"/><circle id="ringArc" cx="100" cy="100" r="86" fill="none" stroke="var(--coral)" stroke-width="14" stroke-linecap="round" transform="rotate(-90 100 100)" stroke-dasharray="540.35" stroke-dashoffset="0"/><text id="ringTxt" x="100" y="112" text-anchor="middle" font-size="38" font-weight="800" fill="currentColor">10:00</text></svg>
+      <div class="sosmsg" id="sosMsg"></div>
+      <h3 style="font-size:16px">Şirniyyat əvəzinə:</h3>
+      <ul class="alts" id="alts"></ul>
+      <div class="btns"><button class="pri" id="sosWin" style="flex:1">İstək keçdi, qalib gəldim!</button><button class="sec" id="sosLose">Yedim...</button></div>
+    </div>
+  </div>
+  <div class="reply" id="sosRes" style="margin-top:14px"></div>
+</div></section>
+
+<section class="view" id="v-badges"><div class="wrap"><h2 style="margin-top:18px">Nişanlar və mükafatlar</h2><p class="sub">Bəzi nişanların arxasında Əmirxandan sürpriz gizlənib 🤫</p><div class="badges" id="badges"></div></div></section>
+
+<section class="view" id="v-letters"><div class="wrap"><h2 style="margin-top:18px">Məktublar</h2><p class="sub">Bu məktublar hədəflərə çatanda açılır. Bəziləri Əmirxandandır.</p><div id="letters"></div></div></section>
+</main>
+
+<nav class="tabs" id="tabs">
+  <button data-v="home" class="act">Bu gün</button><button data-v="weight">Çəki</button><button data-v="sos" class="sos">SOS</button><button data-v="badges">Nişanlar</button><button data-v="letters">Məktublar</button>
+</nav>
+
+<div class="overlay" id="onb"><div class="sheet">
+  <h2>Salam, Dilarə 💛</h2>
+  <p>Bu tətbiqi <b>Əmirxan</b> sənin üçün hazırlatdı. Bu gündən etibarən o, hər gün yanında olacaq: səhər salamı, su, tapşırıqlar, şirniyyata qarşı SOS və hədəflərə çatanda açılan məktublar.</p>
+  <p class="sub">Sənin rəqəmlərini yalnız sən görürsən. Nə Əmirxan, nə də başqası.</p>
+  <div class="field"><label for="oStart">Başlanğıc çəkin (kq)</label><input id="oStart" type="text" autocomplete="off" step="0.1" inputmode="decimal" placeholder="məs. 110.5"><div class="sub">Bu günkü real çəkini yaz. Bunu yalnız sən görürsən.</div></div>
+  <div class="field"><label for="oGoal">Hədəf çəkin (kq)</label><input id="oGoal" type="text" autocomplete="off" step="0.1" inputmode="decimal" placeholder="avtomatik: çəkin − 30"></div>
+  <div class="field"><label for="oDate">Diyetaya başladığın gün</label><input id="oDate" type="date" value="2026-12-21"></div>
+  <button class="pri" id="oGo" style="width:100%;margin-top:6px">Yola çıxaq!</button><div class="reply" id="oMsg"></div>
+</div></div>
+
+<div class="overlay" id="set"><div class="sheet">
+  <h2>Ayarlar</h2>
+  <div class="field"><label for="sStart">Başlanğıc çəki (kq)</label><input id="sStart" type="text" autocomplete="off" step="0.1" inputmode="decimal"></div>
+  <div class="field"><label for="sGoal">Hədəf çəki (kq)</label><input id="sGoal" type="text" autocomplete="off" step="0.1" inputmode="decimal"></div>
+  <div class="field"><label for="sDate">Başlanğıc tarixi</label><input id="sDate" type="date"></div>
+  <div class="field"><label for="sWater">Gündəlik su (stəkan, 250 ml)</label><input id="sWater" type="number" min="4" max="16"></div>
+  <button class="pri" id="sSave" style="width:100%">Yadda saxla</button><p class="sub" id="sStore" style="margin-top:8px"></p>
+  <h3 style="margin:18px 0 6px">Telefonda xatırlatmalar</h3>
+  <p class="sub">Telefonun "Saat" proqramında 3 xatırlatma qur: <b>10:15</b> (çəki və səhər yeməyi), <b>14:00</b> (nahar və su), <b>18:15</b> (mətbəx 19:00-da bağlanır). Xatırlatma gələndə bu tətbiqi aç.</p>
+  <h3 style="margin:14px 0 6px">Ana ekrana əlavə et</h3>
+  <p class="sub">iPhone: Safari-də "Paylaş" düyməsi, sonra "Ana ekrana əlavə et". Android: Chrome-da üç nöqtə, sonra "Ana ekrana əlavə et".</p>
+  <div class="btns"><button class="sec" id="sReset">Bütün məlumatları sil</button><button class="sec" id="sClose">Bağla</button></div>
+  <div class="reply" id="sMsg"></div>
+</div></div>
+
+<div id="toast"></div>
+
+<script>
+{
+const DEC=s=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0))));
+const NAME='Dilarə';
+const MOTD=[
+"Bu gün sadəcə bir gün deyil. Sənin hekayənin çox vacib bir səhifəsidir. Gəl onu gözəl yazaq ✨",
+"Bu gün üç qayda var: çörək yox, şəkər yox, 19:00-dan sonra yemək yox. Üç qayda, bir qələbə.",
+"Sən hər gün mətbəxdə möcüzələr yaradırsan. Bu dəfə ən gözəl reseptin özünsən 👩‍🍳",
+"Əmirxan mənə dedi ki, üzün çox gözəldir, forman da gözəldir. Bu yol yeni bir Dilarə üçün deyil. Daha yüngül, daha enerjili, daha azad Dilarə üçündür.",
+"Sən bloger kimi hər gün kameranın qarşısındasan və üzün həqiqətən gözəldir. İndi təsəvvür et: eyni gözəllik, amma daha yüngül addım və daha çox enerji. O Dilarə artıq yoldadır.",
+"Yorğunluq sənin xarakterin deyil, şəkərin oyunudur. Şəkəri kəsdikcə enerjin yavaş-yavaş geri qayıdacaq. Bir neçə həftəyə fərqi özün hiss edəcəksən.",
+"Miray ilə Alparslan səni hər gün izləyir. Onlara ən gözəl dərsi sözlə yox, öz nümunənlə verirsən 💛",
+"Snickers reklamı deyir: \"Ac olanda sən sən deyilsən\". Biz də deyirik: şirniyyat yeyəndə də sən sən deyilsən 😄 Sən güclüsən.",
+"Arıqlamaq düz xətt deyil, pilləkəndir. Bəzən bir pillədə dayanırsan, amma yenə yuxarı gedirsən.",
+"Su iç, gülümsə, davam et. Bu günün planı bu qədər sadədir.",
+"Bir il sonra bu günə baxıb deyəcəksən: \"Yaxşı ki, o gün başladım.\"",
+"Şirniyyat 5 dəqiqə dadlıdır. Yeni paltar isə illərlə gözəl görünür 👗",
+"Alış-verişi sevirsən, bilirəm 😉 Təsəvvür et: mağazada \"bu ölçü var?\" yox, \"bu mənə tam olur!\" deyirsən.",
+"Motivasiya səni başladır, vərdiş səni aparır. Hər gün eyni qaydalar, və bir gün nəticə səni özün təəccübləndirəcək.",
+"Bu günün sirri: hər yeməyə protein və tərəvəzlə başla. Yumurta, ət, salat doyurur və iştahı sakit saxlayır.",
+"Mükəmməl olmaq lazım deyil. Sadəcə dünənki Dilarədən bir az daha yaxşı ol.",
+"Bir gün izləyicilərin soruşacaq: \"Necə bacardın?\" O cavabı bu gün yazırsan.",
+"Mirayı və Alparslanı bağçaya yola saldın? Halal olsun! İndi növbə özünə qayğıdadır.",
+"Bu gün sevdiyin paltarı geyin, evdə olsan belə. Çünki sən buna layiqsən.",
+"Ürəyin şirniyyat istəyirsə, bil ki, o əslində rahatlıq və sevgi istəyir. Onu Əmirxanın qucağında axtar, Albenidə yox 😄",
+"Hər \"yox\" dediyin şirniyyat gələcək səyahətinə qoyulan bir qəpikdir ✈️",
+"Su sadə görünür, amma bədənin üçün ən gözəl hədiyyədir. 10 stəkan = 10 kiçik qələbə.",
+"Ət, kotlet, yumurta... Sevdiyin yeməkləri yeyirsən, sadəcə çörəksiz. Bu, az qələbə deyil!",
+"Yorğun olduğun günlər də sayılır. Ən çətin gündə qaydalara əməl etmək ən böyük güc deməkdir.",
+"Səhər tərəziyə çıxanda unutma: rəqəm sənin dəyərini ölçmür. O, sadəcə yolun xəritəsidir.",
+"Bu gün 10 dəqiqə gəz. Uşaqlarla, musiqi ilə, evdə belə olar. Bədən hərəkəti sevir.",
+"Bir az zarafat: tərəzi sənin yeni rəfiqəndir. Bəzən əsəbiləşdirir, amma həmişə düzünü deyir 😄",
+"Paris səni gözləyir. Eyfel qülləsinin qarşısında çəkdiyin şəkil bu dəfə sevə-sevə paylaşacağın şəkil olacaq.",
+"Sən anasan, həyat yoldaşısan, blogersən, aşpazsan. Bu siyahıya bir söz də əlavə et: qalib.",
+"Bu gün şirniyyat rəfinin yanından keçəndə gülümsə və keç. Qələbə bu qədər sadədir.",
+"Hər səhər yeni şansdır. Dünən nə olubsa olub, bu gün təmiz səhifədir.",
+"Bu gün özünlə ən yaxın rəfiqənlə danışan kimi danış: mehriban, amma qətiyyətli.",
+"Vərdiş bir neçə həftəyə qurulur. Sən artıq yoldasan, sadəcə dayanma.",
+"Ən gözəl aksesuar nədir, bilirsən? Özünə inam. Hər gedən kiloqramla o daha da parlayır.",
+"Mətbəx sənin səhnəndir. Bu gün orada sağlam bir şah əsər yarat və izləyicilərinlə paylaş.",
+"Dubay mağazaları... ölçü axtarmadan istədiyin paltarı götürmək... Bunu xəyal et, sonra bir stəkan su iç 😄",
+"Arıqlamaq yarış deyil, səyahətdir. Səyahəti isə sən hamıdan çox sevirsən.",
+"Bu gün özünə bir kompliment de. Ucadan. Bəli, elə indi 😊",
+"Uşaqlar böyüdükcə onlarla qaçmaq, oynamaq, gəzmək istəyəcəksən. Hər gün o günlərə hazırlıqdır.",
+"Bəzi günlər tərəzi tərpənmir. Amma bədən içəridə işləyir. Səbr ən gizli inqrediyentdir.",
+"Səhər yeməyini atlama. Yumurta, pendir, xiyar gün boyu sənə güc verəcək.",
+"Sən bu yolu yarıda qoymaq üçün başlamamısan.",
+"Ən dadlı şirniyyat hədəfinə çatmağın dadıdır 🏆",
+"Bu gün \"sonra\" demə, \"indi\" de: indi su, indi gəzinti, indi gülüş.",
+"Romantik xatırlatma: kimsə səni çox sevir və hər addımında yanındadır 💛",
+"Rayona gedəndə necə xoşbəxt olduğunu xatırlayırsan? O yüngüllüyü hər gün özünə yaşada bilərsən.",
+"Hər kiloqram bir az az yorğunluq, bir az çox enerji deməkdir. Hesab sadədir.",
+"İzləyicilərinə şirniyyat reseptləri göstərirsən. Bəlkə bir gün \"Dilarənin şəkərsiz reseptləri\" seriyası? 😉",
+"Bu gün özünü heç kimlə müqayisə etmə. Yalnız dünənki özünlə.",
+"Uşaq böyüdən qadın üçün şirniyyata \"yox\" demək çox kiçik işdir 😉",
+"Miray ilə Alparslan bir gün böyüyəcək və deyəcəklər: \"Anamız istədiyinə çatan qadındır.\" O hekayəni bu gün yazırsan 💛",
+"Bu gecə tez yat. Yuxusuzluq iştahı artırır, yaxşı yuxu isə arıqlamağa kömək edir.",
+"Güzgüyə bax və gülümsə. O gözəl qadın bu gün də özü üçün mübarizə aparır.",
+"Bədənin sənin evindir. Bu gün ona əziz qonaq kimi qulluq et.",
+"Kiçik addımlar böyük səyahətlərə aparır. Paris də bir addımla başlayır.",
+"Bu gün bir qaydanı da pozmasan, axşam özünə \"afərin\" demək haqqın var.",
+"Şəkər səni yorur, su və yuxu enerji verir. Bu gün enerjini geri al.",
+"Bir həftə əvvəlki sənə bax: artıq ondan güclüsən.",
+"Bu gün də qələbə günüdür. Sadəcə qaydalara əməl et, qalanını vaxt həll edəcək.",
+"Sən özün üçün başlamısan. Bu, ən gözəl səbəbdir.",
+"Yeni həftə, yeni rekord. Hazırsan? 💪"
+];
+const TASKS=[
+"Hər yeməkdən sonra 10 dəqiqə gəz","Bu gün suyun hamısını iç: 10 stəkan","Uşaqlarla 15 dəqiqə rəqs et 💃","Nahara böyük bir salat əlavə et","Səhər yeməyində 2 yumurta: protein günü","Sağlam bir yemək bişir və izləyicilərinlə paylaş","Yatmazdan 30 dəqiqə əvvəl telefonu kənara qoy","Bu gün liftə minmə, pilləkəndən istifadə et","Özün haqqında 3 gözəl söz yaz","Evdəki şirniyyatları gözdən uzaq yerə qoy","Çaya şəkər əvəzinə darçın və ya limon at","5 dəqiqə dərindən nəfəs al və dincəl","20 dəqiqəlik gəzintiyə çıx","\"Arıqlayanda geyinəcəyim\" paltarı seç və görünən yerə as","Yeməyi yavaş ye, hər loxmanı yaxşı çeynə","Hər yeməkdən 15 dəqiqə əvvəl bir stəkan su iç","Uşaqlarla parka və ya həyətə çıx","Bu gün 8 saat yatmağa çalış","Gələcək səyahətin üçün bir şəkil seç (Paris? Dubay?) və telefonuna divar kağızı et","Bu gün \"yox\" dediyin şirniyyatı yaz və özünü təriflə","\"Əvvəl\" şəklini çək. Heç kimə göstərmə, sonra müqayisə edəcəksən","Ev işlərini sevdiyin musiqi ilə et. Bu da hərəkətdir","Axşam yeməyini 18:30-a qədər bitir","Bu gün 3 növ tərəvəz ye","Şirniyyat istəyən anlar üçün bir ovuc qoz-badam hazırla","Əmirxanla 15 dəqiqə gəzintiyə çıx 💛","Bu gün qazlı içki və şirə yox, yalnız su və şəkərsiz çay","Yavaş-yavaş 10 dəfə otur-dur et","Bir şəkərsiz resept öyrən","Özünə bir məktub yaz: \"Niyə başladım?\""
+];
+const SOS=[
+"Dur! Bu istək 10 dəqiqəyə keçəcək. Sən isə qalacaqsan, özü də daha güclü.",
+"Bir Snickers təxminən 250 kaloridir. Bu, bir saata yaxın gəzinti deməkdir. Dəyərmi? 🤔",
+"Albeni 3 dəqiqə dadlıdır. Sonra 3 gün tərəzidə qalır.",
+"Şəkər qan şəkərini sürətlə qaldırır, sonra birdən endirir və yorğunluq gəlir. Gün boyu yorğun olmağının bir səbəbi də budur. Enerjini qoru.",
+"Bu şirniyyatı ilk dəfə yemirsən. Dadını bilirsən. Heç nə qaçırmırsan 😉",
+"Adicto adı özü deyir: asılılıq. Sən isə azad qadınsan.",
+"Şirniyyat rəfi səni çağırır? Cavab ver: \"Bu gün yox. Mən Parisə gedirəm.\"",
+"Ürəyin şirniyyat istəmir, rahatlıq istəyir. Bir stəkan isti çay, bir az musiqi, bir az nəfəs.",
+"Bu istək dalğa kimidir: qalxır, zirvəyə çatır və geri çəkilir. Sadəcə dalğanı izlə.",
+"Təsəvvür et: 3 ay sonra güzgünün qarşısındasan və bu anı xatırlayırsan. \"Yaxşı ki, yemədim\" deyirsən.",
+"Snickers deyir: \"Ac olanda sən sən deyilsən\". Sən de: \"Mən həmişə mənəm və mən qalib gəlirəm!\"",
+"Bu şirniyyat sənə bilet almayacaq. Amma hər \"yox\" Dubay biletinə doğru bir addımdır ✈️",
+"Uşaqlar sənə baxır. Bu gün onlara \"anam güclüdür\" dərsini ver 💪",
+"Şirniyyat bişirmək sənin istedadındır. Yeməmək isə sənin gücün.",
+"Hər şirniyyat paketi yalan danışır: \"bir dənədən heç nə olmaz\". Amma bir dənə həmişə ikincini çağırır.",
+"Get dişlərini fırçala. Ciddi deyirəm 😄 Nanə dadından sonra şirniyyat istəmirsən.",
+"İndi 2 stəkan su iç. Çox vaxt beyin susuzluğu şirniyyat istəyi kimi göstərir.",
+"Bu günə qədər qazandığın qələbələri bir Albeniyə dəyişmə.",
+"Əmirxan səndən xahiş edir: bu dəfə də qalib gəl 💛",
+"Az qaldı! İstək artıq zəifləyir. Bir az da döz."
+];
+const ALTS=["Limonlu və ya darçınlı şəkərsiz çay","Bir ovuc qoz və ya badam","Bir qaynadılmış yumurta","Pendir və xiyar dilimləri","Şəkərsiz qatıq","Dişlərini fırçala","5 dəqiqə gəz","Duş qəbul et","Üzünə maska çək","Rəfiqənə zəng et"];
+const PRAISE=["Bu gün {g} arıqlamısan! Əla! Bədənin sənə \"təşəkkür\" deyir 🎉","Mənfi {g}! Bax bu, qaydaların nəticəsidir 💪","{g} getdi və geri qayıtmayacaq. Davam, Dilarə!","{g} aşağı! Paris bir az da yaxınlaşdı ✈️"];
+const BONUS=DEC('WyJEaWxhcsmZLCBidSBoyZlmdMmZIDIuNSBrcS1kYW4gw6dveCBhcsSxcWxhZMSxbiFcblxuQmlsaXJzyZluIGJ1IG7JmSBkZW3JmWtkaXI/IEjJmXIgZ8O8biB2ZXJkaXlpbiBracOnaWsgccmZcmFybGFyIGLDtnnDvGsgbsmZdGljyZl5yZkgw6dldnJpbGRpOiDDp8O2csmZecmZIFwieW94XCIsIMWfaXJuaXl5YXRhIFwieW94XCIsIGF4xZ9hbSA3LWTJmW4gc29ucmEgbcmZdGLJmXjJmSBcInlveFwiLiBCdSBxyZlsyZliyZkgdGFtIHPJmW5pbmRpci5cblxuQnUgaGlzc2kgeWFkZGEgc2F4bGEuIE7DtnZiyZl0aSDDp8mZdGluIGFuZGEgb25hIHFhecSxZGFjYXFzYW4uIiwiWWVuyZkgc3VwZXIgaMmZZnTJmSFcblxuQXJ0xLFxIGJ1IHTJmXNhZMO8ZiBkZXlpbCwgYnUgc8mZbmluIHhhcmFrdGVyaW5kaXIuIFPJmW4gc8O2esO8bsO8biDDvHN0w7xuZMmZIGR1cmFuIHFhZMSxbnNhbi4gVcWfYXFsYXLEsW4sIMaPbWlyeGFuIHbJmSBidSB0yZl0YmlxLCBoYW3EsW3EsXogc8mZbmlubMmZIGbJmXhyIGVkaXJpay5cblxuQnUgYXjFn2FtIMO2esO8bsmZIGtpw6dpayBiaXIgbcO8a2FmYXQgdmVyICjFn2lybml5eWF0IG9sbWFzxLFuIPCfmIQpOiBzZXZkaXlpbiBiaXIgc2VyaWFsLCBpc3RpIGJpciB2YW5uYSwgdsmZIHlhIGJpciBzYWF0bMSxcSB0YW0gaXN0aXJhaMmZdC4iLCLDnMOnw7xuY8O8IHN1cGVyIGjJmWZ0yZksIERpbGFyyZkhXG5cbkLJmXppIGluc2FubGFyIGLDvHTDvG4gaWwgXCJzYWJhaGRhbiBiYcWfbGF5xLFyYW1cIiBkZXlpci4gU8mZbiBpc8mZIGJhxZ9sYWTEsW4gdsmZIGRhdmFtIGVkaXJzyZluLiBCdSwgbmFkaXIgcmFzdCBnyZlsaW7JmW4gYmlyIGfDvGNkw7xyLlxuXG5Hw7x6Z8O8ecmZIGJheC4gRsmZcnFpIGfDtnLDvHJzyZluPyBHw7ZybcO8cnPJmW5zyZksIHBhbHRhcmxhcsSxbiBhcnTEsXEgZ8O2csO8ciDwn5iJIiwiWWVuyZkgMi41KyFcblxuQnUgdGVtcMmZIGjDtnJtyZl0ISBBbW1hIGJpciDFn2V5aSBiaWw6IHNvbnJha8SxIGjJmWZ0yZlsyZlyZMmZIMOnyZlraSBiaXIgYXogeWF2YcWfIGdlZMmZIGJpbMmZci4gQnUgbm9ybWFsZMSxciwgYsmZZMmZbiDDtnlyyZnFn2lyLiBZYXZhxZ9sYXNhIGRhLCBzyZluIGRheWFubWEuIMaPbiBnw7Z6yZlsIG7JmXRpY8mZbMmZciBzyZlicmzJmSBnyZlsaXIuIiwiU3VwZXIgaMmZZnTJmSEgQXJ0xLFxIHNheW1hxJ9hIGJhcm1hcWxhcsSxbSDDp2F0bcSxciDwn5iEXG5cblPJmW4gYXJ0xLFxIGJhxZ9xYWxhcsSxbmEgaWxoYW0gdmVyyZluIGJpcmlzyZluLiBCyZlsa8mZIHZheHTEsWTEsXIga2ksIGl6bMmZeWljaWzJmXJpbsmZIGJ1IHlvbCBoYXFxxLFuZGEgZGFuxLHFn2FzYW4/IELJmWxryZkgZMmZIHlveCwgYnUgc8mZbmluIHHJmXJhcsSxbmTEsXIuIEFtbWEgYmlsIGtpLCBzyZluIGFydMSxcSBiaXIgbsO8bXVuyZlzyZluLiIsIkRpbGFyyZksIHllbsmZIGJhY2FyZMSxbiFcblxuSMmZciBoyZlmdMmZIHllbmkgYmlyIHBpbGzJmS4gQnUgbcmZa3R1YnUgb3h1eWFuZGEgYmlyIGTJmWbJmSBkyZlyaW5kyZluIG7JmWbJmXMgYWwgdsmZIMO2ei3DtnrDvG7JmSBkZTogXCJNyZluIGJ1bnUgYmFjYXLEsXJhbS5cIiDDh8O8bmtpIGJhY2FyxLFyc2FuLiBTw7xidXR1IGRhIHFhcsWfxLFuZGFkxLFyLiJd');
+const LETTERS=DEC('W3sia2ciOjUsInRpdGxlIjoi4oiSNSBrcSBtyZlrdHVidSIsInRleHQiOiJNaW5ub8WfdW0sIERpbGFyyZksXG5cbkJ1IG3JmWt0dWJ1IG94dXl1cnNhbnNhLCBhcnTEsXEgNSBraWxvcXJhbcSxIGFyeGFkYSBxb3ltdXNhbi4gVMmZYnJpayBlZGlyyZltLCBwb3RhYmHFn8SxbSEg8J+YhFxuXG5CaWxpcsmZbSwgYXNhbiBvbG1hecSxYi4gSMmZciBzyZloyZlyIE1pcmF5xLEgdsmZIEFscGFyc2xhbsSxIGJhxJ/Dp2F5YSB5b2xhIHNhbMSxcnNhbiwgYsO8dMO8biBnw7xuw7wgZXZkyZkgcWHDp8SxcnNhbiwgbcmZdGLJmXhkyZkgaGFtxLFtxLF6IMO8w6fDvG4gbyBkYWRsxLEgeWVtyZlrbMmZcmkgYmnFn2lyaXJzyZluLCDDtnrDvG4gaXPJmSDFn2lybml5eWF0YSDJmWwgdnVybXVyc2FuLiBCdSwgbcmZbmltIGfDtnrDvG1kyZkgYsO2ecO8ayBnw7xjIGRlbcmZa2Rpci5cblxuWWFkxLFuZGFkxLFyPyBNyZluIFJ1c2l5YWRhIGlkaW0sIHPJmW4gQmFrxLFkYS4gQmlyIEluc3RhZ3JhbSBtZXNhasSxIGlsyZkgYmHFn2xheWFuIGhla2F5yZltaXogaW5kaSBpa2kgZ8O2esmZbCB1xZ9hcSB2yZkgNSBpbGxpayBhaWzJmWRpci4gTyB2YXh0IGRhIGJpbGlyZGltIGtpLCBzyZluIHPDtnrDvG7DvG4gw7xzdMO8bmTJmSBkdXJhbiBxYWTEsW5zYW4uIEJ1IGfDvG4gYnVudSB5ZW7JmSBzw7xidXQgZXRkaW4uXG5cbkJ1IGjJmWzJmSBiYcWfbGFuxJ/EsWNkxLFyLiBZb3J1bGFuZGEgbcmZbsmZIGRlLCBiaXJsaWtkyZkgZ8mZem3JmXnJmSDDp8SxeGFxLiDFnmlybml5eWF0IGlzdMmZecmZbmTJmSBtyZluyZkgZGUsIHPJmW5pIGfDvGxkw7xyw7xtLlxuXG5TyZluaW5syZkgZsmZeHIgZWRpcsmZbS5cblPJmW5pbiDGj21pcnhhbsSxbiJ9LHsia2ciOjEwLCJ0aXRsZSI6IuKIkjEwIGtxIG3JmWt0dWJ1IiwidGV4dCI6IkjJmXlhdMSxbSwgw7ZtcsO8bSxcblxuMTAga2lsb3FyYW0hIEJpbGlyc8mZbiBidSBuyZkgccmZZMmZcmRpcj8gVMmZeG1pbsmZbiBBbHBhcnNsYW4gccmZZMmZci4gQXJ0xLFxIG9udSBoyZlyIGfDvG4gw7xzdMO8bmTJmSBkYcWfxLFtxLFyc2FuIPCfmIRcblxuxLBuZGkgc8mZbsmZIGJpciBzaXJyIGHDp8SxbS4gQnUgeW9sdW4gbGFwIMmZdnbJmWxpbmTJmW4gc8mZbmluIMO8w6fDvG4gYmlyIHPDvHJwcml6IGhhesSxcmxhbcSxxZ9kxLFtLlxuXG5PIHFhcmzEsSBnw7xuw7wgeGF0xLFybGF5xLFyc2FuPyBSYXlvbmEgZ2V0bWnFn2Rpaywgb3RlbGTJmSBxYWxtxLHFn2TEsXEsIGjJmXIgeWVyIGHEn2FwcGFxIGlkaS4gTyBnw7xuIG3JmW5pbSDDvMOnw7xuIMmZbiBnw7Z6yZlsIHhhdGlyyZlsyZlyaW1pemTJmW4gYmlyaWRpci4gxLBuZGkgeWVuaSBiaXIgeGF0aXLJmSB5YXJhdG1hcSB2YXh0xLFkxLFyLlxuXG7wn46BIEjJmWRpeXnJmW46IHJheW9uIHPJmXlhaMmZdGkhXG5cbkhhbnPEsSByYXlvbmEgZ2VkyZljyZl5aW1pemkgaMmZbMmZIGRlbWlyyZltLCBxb3kgbyBkYSBzw7xycHJpeiBxYWxzxLFuIPCfmIkgU8mZbiBzYWTJmWPJmSDDp2FtYWRhbsSxIGhhesSxcmxhLlxuXG5TyZluIGJ1bnUgcWF6YW5kxLFuLCBtaW5ub8WfdW0uIEjJmXIgXCJ5b3hcIiBkZWRpeWluIMWfaXJuaXl5YXRsYSwgaMmZciBpw6dkaXlpbiBzdMmZa2FuIHN1IGlsyZkgcWF6YW5kxLFuLlxuXG5TyZluaSBzZXbJmW4sXG7Gj21pcnhhbiJ9LHsia2ciOjE1LCJ0aXRsZSI6IuKIkjE1IGtxIG3JmWt0dWJ1IiwidGV4dCI6IlBvdGFiYcWfxLFtIPCfmIRcblxuMTUga2lsb3FyYW0hIEJ1LCBkb2x1IGJpciBzyZl5YWjJmXQgw6dhbWFkYW7EsSBxyZlkyZlyIHnDvGtkw7xyLiBFbMmZIMOnYW1hZGFuIHPDtnrDvCBkw7zFn23DvMWfa8mZbi4uLlxuXG7wn46BIELJmWxpLCBkw7x6IGJhxZ9hIGTDvMWfZMO8bjogeWVuyZkgcmF5b25hIGdlZGlyaWshIEJ1LCBpa2luY2kgc8O8cnByaXogc8mZeWFoyZl0aW1pemRpci4gSGFyYSBnZWTJmWPJmXlpbWl6IHllbsmZIHNpcnJkaXIuXG5cbkJ1IGTJmWbJmSBzyZluZMmZbiBiaXIgeGFoacWfaW0gdmFyOiBvcmFkYSDDp294bHUgxZ/JmWtpbCDDp8mZa8mZay4gw4fDvG5raSBzyZluIGFydMSxcSBrYW1lcmFuxLFuIHFhcsWfxLFzxLFuZGEgYmHFn3FhIGPDvHIgcGFybGF5xLFyc2FuLiBNyZluIGJ1bnUgZ8O2csO8csmZbSwgaXpsyZl5aWNpbMmZcmluIGTJmSBnw7ZyyZljyZlrLlxuXG5NaXJheSBpbMmZIEFscGFyc2xhbiBhbmFsYXLEsSBpbMmZIGbJmXhyIGVkaXIuIE3JmW4gaXPJmSBoyZlyIGfDvG4gYmlyIGF6IGRhaGEgw6dveC5cblxuU8mZbmluIMaPbWlyeGFuxLFuIn0seyJrZyI6MjAsInRpdGxlIjoi4oiSMjAga3EgbcmZa3R1YnUiLCJ0ZXh0IjoiRGlsYXLJmSwgw7ZtcsO8bSxcblxuMjAga2lsb3FyYW0uIEJ1bnUgeWF6YXJryZluIMO2esO8bSBkyZkgaW5hbmEgYmlsbWlyyZltLiBCdSwgdMmZeXlhcsmZZMmZIGLDvHTDtnYgYmlyIMOnYW1hZGFuxLFuIGJhcWFqIGxpbWl0aSBxyZlkyZlyZGlyIVxuXG5CdSB5b2wgc8mZbsmZIMOnb3ggxZ9leSDDtnlyyZl0ZGksIG3JmW7JmSBkyZkuIEfDtnJkw7xtIGtpLCBtyZluaW0gaMmZeWF0IHlvbGRhxZ/EsW0gaXN0yZlkaXlpbsmZIMOnYXRtYXEgw7zDp8O8biBoyZlyIGfDvG4ga2nDp2lrLCBhbW1hIMOnyZl0aW4gccmZcmFybGFyIHZlcsmZIGJpbGlyLiBNaXJheWxhIEFscGFyc2xhbmEgYnVuZGFuIGfDtnrJmWwgbsO8bXVuyZkgb2xhIGJpbG3JmXouXG5cblRveSBnw7xuw7wgc8mZbmkgZ8mZbGlubGlrZMmZIGfDtnLJmW5kyZkgbmVjyZkgaMmZecmZY2FubGFubcSxxZ9kxLFtc2EsIGJ1IGfDvG4gZMmZIGVsyZkgaGlzcyBlZGlyyZltLiBTyZluIG8gdmF4dCBkYSBnw7Z6yZlsIGlkaW4sIGJ1IGfDvG4gZMmZIGfDtnrJmWxzyZluLiBBbW1hIGJ1IGfDvG4gZ8O2emzJmXJpbmTJmSB5ZW5pIGJpciDFn2V5IHZhcjogw7Z6w7xuyZkgaW5hbS5cblxuUWFyxZ/EsWRhIGRhaGEgMTAga2lsb3FyYW0gdmFyLiBCaWwga2ksIG9yYWRhIHPJmW5pIMOnb3ggYsO2ecO8ayBiaXIgc8O8cnByaXogZ8O2emzJmXlpci4uLiDwn6SrXG5cblPJmW5pbiDGj21pcnhhbsSxbiJ9LHsia2ciOjMwLCJ0aXRsZSI6IuKIkjMwIGtxIG3JmWt0dWJ1IiwidGV4dCI6Ik1pbm5vxZ91bSwgaMmZeWF0xLFtLCBEaWxhcsmZLFxuXG5CYWNhcmTEsW4uIDMwIGtpbG9xcmFtIVxuXG5CdSBtyZlrdHVidSB5YXpkxLHEn8SxbSBnw7xuIHPJmW4gZGl5ZXRhbsSxbiBpbGsgZ8O8bsO8bmTJmSBpZGluLiDDh8O2csmZeWkga8mZc21pxZ9kaW4sIMWfyZlryZlyaSBidXJheG3EscWfZMSxbiwgbcmZbiBkyZkgc8mZbmluIMO8w6fDvG4gYnUgdMmZdGJpcWkgaGF6xLFybGF5xLFyZMSxbS4gTyBnw7xuIGJpbGlyZGltIGtpLCBidSBtyZlrdHVidSBiaXIgZ8O8biBveHV5YWNhcXNhbi4gw4fDvG5raSBzyZluaSB0YW7EsXnEsXJhbS5cblxuTmnFn2FuIGfDvG7DvCBzyZluaSBlbMmZIHhvxZ9iyZl4dCBnw7ZybcO8xZ9kw7xtIGtpLCBvIGFuxLEgaGXDpyB2YXh0IHVudXRtdXJhbS4gQnUgZ8O8biBkyZkgc8mZbmkgbyBxyZlkyZlyIHhvxZ9iyZl4dCBnw7ZybcmZayBpc3TJmXlpcsmZbS4gT25hIGfDtnLJmSBkyZkuLi5cblxu8J+OgSBCw7Z5w7xrIHPDvHJwcml6OiBUw7xya2l5yZkgc8mZeWFoyZl0aSEg4pyI77iPXG5cbsOHYW1hZGFuxLEgaGF6xLFybGEsIG1pbm5vxZ91bSwgYnUgZMmZZsmZIGjJmXFpccmZdMmZbiBnZWRpcmlrLiBCdSBzyZlmyZlyIHPJmW5pbiBxyZlsyZliyZluaW4gYmF5cmFtxLFkxLFyOiBoyZlyIGfDvG4gZGVkaXlpbiBcInlveFwibGFyxLFuLCBpw6dkaXlpbiBzdWxhcsSxbiwga2XDp2lyZGl5aW4gw6fJmXRpbiBheMWfYW1sYXLEsW4gbcO8a2FmYXTEsS5cblxuU8mZbmlubMmZIGbJmXhyIGVkaXLJmW0uIEjJmW1pxZ/JmSBldG1pxZ/JmW0sIGjJmW1pxZ/JmSBkyZkgZWTJmWPJmXnJmW0uXG5cbsOWbcO8cmzDvGsgc8mZbmlubMmZLFxuxo9taXJ4YW4ifV0=');
+const STOPS=[["Bakı",0],["Qəbələ",.12],["Şəki",.28],["İstanbul",.5],["Dubay",.75],["Paris",1]];
+
+const $=s=>document.querySelector(s);
+const pad=n=>String(n).padStart(2,'0');
+const ds=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const dB=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const add=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ds(d)};
+const today=()=>ds(new Date());
+const kg=n=>(Math.round(n*10)/10).toLocaleString('az-AZ',{maximumFractionDigits:1})+' kq';
+const gr=n=>{n=Math.abs(n);return n<1?Math.round(n*1000)+' qram':kg(n)};
+const pick=(a,i)=>a[((i%a.length)+a.length)%a.length];
+const AYLAR=['yanvar','fevral','mart','aprel','may','iyun','iyul','avqust','sentyabr','oktyabr','noyabr','dekabr'];
+const GUNLER=['bazar','bazar ertəsi','çərşənbə axşamı','çərşənbə','cümə axşamı','cümə','şənbə'];
+
+const KEY='dilare-yolu-v1';
+let S=null;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+
+function day(){const t=today();S.days[t]=S.days[t]||{water:0,rules:{},taskShift:0};return S.days[t]}
+function dayIdx(){return Math.max(0,dB(S.start,today()))}
+function entries(){return Object.entries(S.weights).filter(([d,w])=>w>0).sort((a,b)=>a[0]<b[0]?-1:1)}
+function cur(){const e=entries();return e.length?e[e.length-1][1]:S.startW}
+function lost(){return S.startW-cur()}
+function wAt(dateMax,strict){let r=null;for(const[d,w]of entries()){if(strict?d<dateMax:d<=dateMax)r=w}return r}
+function period(){const h=new Date().getHours();return h<5?'night':h<12?'morning':h<16?'midday':h<19?'afternoon':'evening'}
+
+function weekInfo(w){const ws=add(S.start,7*w),we=add(ws,7);const base=w===0?S.startW:(wAt(ws)??S.startW);let last=null;for(const[d,v]of entries())if((w===0?d>=ws:d>ws)&&d<=we)last=v;return{ws,we,base,last,loss:last==null?null:base-last}}
+function weeks(){const n=Math.floor(dayIdx()/7);const r=[];for(let i=0;i<=n;i++)r.push(weekInfo(i));return r}
+function superWeeks(){return weeks().filter(w=>w.loss!=null&&w.loss>=2.5).length}
+function rulesOk(d){const x=S.days[d];return x&&x.rules&&x.rules.bread&&x.rules.sugar&&x.rules.after7}
+function streak(){let t=today(),n=0;if(!rulesOk(t))t=add(t,-1);while(rulesOk(t)&&t>=S.start){n++;t=add(t,-1)}return n}
+function countDays(f){return Object.values(S.days).filter(f).length}
+
+let pushT,pushing=false,pend=false,ref=null;
+let lsOk=false;
+function save(now){S.updated=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S));lsOk=JSON.parse(localStorage.getItem(KEY)).updated===S.updated}catch(e){lsOk=false}clearTimeout(pushT);if(now)push();else pushT=setTimeout(push,300);storeNote()}
+function storeNote(){const t=ref?'Məlumatların Claude hesabında saxlanır ✓':lsOk?'Məlumatların bu telefonda, bu brauzerdə saxlanır ✓':'⚠️ Bu brauzer məlumatları yadda saxlamır. Linki Safari və ya Chrome-da aç.';const e=$('#sStore');if(e)e.textContent=t;const b=$('#warn');if(b)b.style.display=(!ref&&!lsOk&&S)?'block':'none'}
+addEventListener('pagehide',()=>{clearTimeout(pushT);push()});addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){clearTimeout(pushT);push()}});
+async function push(){if(!ref||!S)return;if(pushing){pend=true;return}pushing=true;try{await ref.set(JSON.parse(JSON.stringify(S)))}catch(e){}pushing=false;if(pend){pend=false;push()}}
+
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',4200)}
+function party(){const c=['#ff6b4a','#8e1d4f','#1a8aa0','#ffd2c7','#f6b73c'];for(let i=0;i<40;i++){const s=document.createElement('i');s.className='conf';s.style.left=Math.random()*100+'vw';s.style.background=c[i%5];s.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),2600)}}
+
+/* ---------- HOME ---------- */
+function greet(){const p=period();return{night:`Gecə yarısıdır, ${NAME} 🌙`,morning:`Sabahın xeyir, ${NAME}!`,midday:`Günortan xeyir, ${NAME}!`,afternoon:`Axşamüstün xeyir, ${NAME}!`,evening:`Axşamın xeyir, ${NAME} 🌙`}[p]}
+function renderRoute(){
+  const svg=$('#route');
+  const d="M20 160 C 70 170, 90 120, 120 125 S 170 150, 195 110 S 240 60, 280 85 S 330 120, 350 70 S 370 30, 385 28";
+  svg.innerHTML=`<path id="rp" d="${d}" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/><path id="rp2" d="${d}" fill="none" stroke="#ff6b4a" stroke-width="5" stroke-linecap="round"/><g id="rs"></g><g id="me"></g>`;
+  const p=$('#rp'),L=p.getTotalLength();
+  const f=Math.max(0,Math.min(1,lost()/(S.startW-S.goal)));
+  $('#rp2').setAttribute('stroke-dasharray',`${f*L} ${L}`);
+  $('#rs').innerHTML=STOPS.map(([n,fr],i)=>{const q=p.getPointAtLength(fr*L);const on=f>=fr;const up=i%2===1;return `<circle cx="${q.x}" cy="${q.y}" r="7" fill="${on?'#ff6b4a':'#5a1434'}" stroke="#fff" stroke-width="2.5"/><text x="${q.x}" y="${q.y+(up?-14:26)}" text-anchor="${i===0?'start':i===STOPS.length-1?'end':'middle'}" font-size="15" font-weight="700" fill="#fff">${n}</text>`}).join('');
+  const m=p.getPointAtLength(f*L);
+  $('#me').innerHTML=`<circle cx="${m.x}" cy="${m.y}" r="13" fill="#fff"/><circle cx="${m.x}" cy="${m.y}" r="7" fill="#ff6b4a"/>`;
+  const next=STOPS.find(([,fr])=>fr>f);
+  const done=lost();
+  $('#routeTxt').innerHTML=next?`Yolun <b>${Math.round(f*100)}%</b>-i getdin${done>0?` (−${kg(done)})`:''}. Növbəti dayanacaq: <b>${next[0]}</b>, ${kg(Math.max(0,next[1]*(S.startW-S.goal)-done))} qaldı.`:`<b>Paris!</b> Hədəfə çatdın, Dilarə! 🎉`;
+}
+function renderStats(){
+  const w=weekInfo(Math.floor(dayIdx()/7));
+  const items=[[kg(cur()),'indi'],[(lost()>0?'−':'')+kg(Math.abs(lost())),'cəmi'],[w.loss==null?'—':(w.loss>0?'−':'+')+kg(Math.abs(w.loss)),'bu həftə'],[streak()+' gün','seriya']];
+  $('#stats').innerHTML=items.map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
+}
+function renderClock(){
+  const n=new Date(),c=$('#clock'),h=n.getHours();
+  if(h>=19||h<5){c.className='clock closed';c.innerHTML='🔒 Mətbəx bağlıdır. Sabah səhər açılır. Su və şəkərsiz çay olar 😉'}
+  else{const m=(19*60)-(h*60+n.getMinutes());c.className='clock';c.textContent=`Mətbəx 19:00-da bağlanır: ${Math.floor(m/60)} saat ${m%60} dəq qaldı`}
+}
+function renderCheckin(){
+  const p=period(),d=day(),t=today(),hasW=S.weights[t]>0;let h='';
+  if(p==='morning'){
+    h=`<h2>Səhər yoxlaması</h2>`+(hasW?`<p>Bu səhərki çəki: <b>${kg(S.weights[t])}</b> ✓</p>`:`<p>Bu səhər çəkin neçədir?</p><div class="inrow"><input id="qW" type="text" autocomplete="off" inputmode="decimal" step="0.1" placeholder="məs. 111.4"><button class="pri" id="qWs">Yaz</button></div>`)+
+    `<p style="margin-top:14px">Səhər yeməyini yedin?</p><div class="btns"><button class="pri" data-a="breakfast" data-v="1">Bəli, yedim</button><button class="sec" data-a="breakfast" data-v="0">Hələ yox</button></div><div class="reply" id="ciR">${d.breakfast==null?'':d.breakfast?'Əla! Yumurta, pendir, tərəvəz: günə ən yaxşı başlanğıc 💪':'Səhər yeməyini atlama 😊 Bir-iki yumurta, pendir, xiyar 10 dəqiqəlik işdir. Ac qalanda günorta şirniyyat istəyi güclənir.'}</div>`;
+  }else if(p==='midday'){
+    h=`<h2>Günorta yoxlaması</h2><p>Nahar necə keçdi? Çörəksiz idi?</p><div class="btns"><button class="pri" data-a="lunch" data-v="1">Bəli, çörəksiz 💪</button><button class="sec" data-a="lunch" data-v="0">Hələ yemədim</button></div><div class="reply" id="ciR">${d.lunch==null?'':d.lunch?'Afərin! Ət, toyuq, salat... çörəksiz də çox dadlıdır, elə deyil? 😉':'Nahar vaxtıdır! Protein və tərəvəz seç. Ac qalma, yoxsa axşam şirniyyat səni tapacaq 😄'}</div><p class="sub" style="margin-top:10px">${d.water>=4?`Artıq ${d.water} stəkan su içmisən, əla!`:`İndiyə qədər ${d.water} stəkan su. Günortaya ən azı 4 olmalı idi. Bir stəkan iç 😉`}</p>`;
+  }else if(p==='afternoon'){
+    h=`<h2>Axşam yeməyi planı</h2><p>Mətbəx 19:00-da bağlanır. Axşam yeməyi: ət, toyuq, balıq və ya yumurta, yanında böyük salat. 18:30-a qədər bitir.</p><div class="btns"><button class="pri" data-a="dinner" data-v="1">Axşam yeməyini yedim</button></div><div class="reply" id="ciR">${d.dinner?'Super! İndi mətbəx sənin üçün bağlıdır, sən isə azadsan 😄':''}</div>`;
+  }else if(p==='evening'){
+    const s=score();h=`<h2>Günün yekunu</h2><p>${s.msg}</p><p class="sub">Aşağıda bu günün qaydalarını qeyd et. Sabah səhər çəkini yazmağı unutma.</p>`;
+  }else{
+    h=`<h2>Yatmaq vaxtıdır 🌙</h2><p>Yaxşı yuxu iştahı azaldır və bədənin gecə də işləyir. Telefonu kənara qoy. Sabah görüşərik, ${NAME}.</p>`;
+  }
+  $('#checkin').innerHTML=h;
+}
+function renderWater(){
+  const d=day(),T=S.water;
+  $('#glasses').innerHTML=Array.from({length:T},(_,i)=>`<button class="glass${i<d.water?' full':''}" data-g="${i}" aria-label="${i+1}. stəkan"></button>`).join('');
+  $('#wLabel').textContent=`${(d.water*0.25).toLocaleString('az-AZ')} L / ${(T*0.25).toLocaleString('az-AZ')} L`;
+  $('#wNum').textContent=`${d.water}/${T}`;
+  $('#wMsg').textContent=d.water>=T?'Hədəf tamamdır! Bədənin sənə minnətdardır 💧':d.water>=T/2?'Yarıdan çox! Davam et.':'';
+}
+function setWater(n){const d=day(),was=d.water;d.water=Math.max(0,Math.min(16,n));if(was<S.water&&d.water>=S.water){party();toast('Su hədəfi tamamdır! 💧')}save();renderWater();renderRules();checkBadges()}
+function taskOf(){const d=day();return pick(TASKS,dayIdx()+(d.taskShift||0)*7)}
+function renderTask(){
+  const d=day();$('#task').textContent=taskOf();
+  $('#taskBtns').innerHTML=d.task?`<span class="done">Etdin! Afərin ✓</span>`:`<button class="pri" id="tDone">Etdim</button><button class="sec" id="tSkip">Başqa tapşırıq</button>`;
+}
+const RULES=[['bread','Bu gün çörək yemədim'],['sugar','Bu gün şəkər və şirniyyat yemədim'],['after7','19:00-dan sonra yemədim']];
+function score(){const d=day(),r=d.rules||{};const n=(r.bread?1:0)+(r.sugar?1:0)+(r.after7?1:0)+(d.water>=S.water?1:0)+(d.task?1:0);
+  return{n,msg:n===5?'Mükəmməl gün! Bu gün 5/5. Özünlə fəxr et 🌟':n===4?`Çox yaxşı gün: 5-dən 4. Sabah 5/5 olsun?`:n===3?'Yaxşı gün, 5-dən 3. Sabah daha da yaxşı olacaq.':'Hər gün mükəmməl olmur. Əsas odur ki, davam edirsən. Sabah təmiz səhifədir 💛'}}
+function renderRules(){
+  const d=day(),r=d.rules||{};
+  $('#rules').innerHTML=RULES.map(([k,t])=>`<label><input type="checkbox" data-r="${k}" ${r[k]?'checked':''}>${t}</label>`).join('')+
+   `<label style="cursor:default"><input type="checkbox" disabled ${d.water>=S.water?'checked':''}>Su hədəfi (${d.water}/${S.water})</label><label style="cursor:default"><input type="checkbox" disabled ${d.task?'checked':''}>Günün tapşırığı</label>`;
+  const s=score();$('#score').textContent=`${s.n}/5 · ${s.msg}`;
+}
+function renderHome(){
+  const n=new Date();$('#today').textContent=`${n.getDate()} ${AYLAR[n.getMonth()]}, ${GUNLER[n.getDay()]} · ${dayIdx()+1}-ci gün`;
+  $('#greet').textContent=greet();$('#motd').textContent=pick(MOTD,dayIdx());
+  renderRoute();renderStats();renderClock();renderCheckin();renderWater();renderTask();renderRules();
+}
+
+/* ---------- WEIGHT ---------- */
+function react(t){
+  const e=entries(),i=e.findIndex(x=>x[0]===t);const w=e[i][1];const prev=i>0?e[i-1][1]:S.startW;
+  if(i===0&&w>=S.startW-0.4)return'İlk çəki qeyd olundu! Bu, sənin başlanğıc nöqtəndir. Buradan yalnız irəli 💪';
+  const diff=w-prev;const wk=wAt(add(t,-7));const down=wk!=null&&w<wk;
+  if(diff<=-0.5)return pick(PRAISE,dayIdx()).replace('{g}',gr(diff));
+  if(diff<0)return`${gr(diff)} aşağı! Az da olsa, hər qram sayılır. Davam!`;
+  if(diff===0)return'Tərəzi bu gün dincəlir. Sən yox 😄 Qaydalara əməl et, sabah tərpənəcək.';
+  if(down)return`${gr(diff)} artım var, amma narahat olma: bu, çox güman ki, sudur. Həftəlik trendin aşağı gedir 📉`;
+  return`${gr(diff)} artım var. Səmimi soruşuram: diyetanı pozmamısan ki? 😊 Pozmusansa, eybi yox, bu gündən yenidən. Pozmamısansa, bu sudur, duzlu yeməkdən və ya yorğunluqdan olur. Sabah düşəcək.`;
+}
+function saveWeight(v,out){
+  v=parseFloat(String(v).replace(',','.'));if(!(v>=40&&v<=250)){if(out)out.textContent='Düzgün rəqəm yaz (məs. 111.4)';return false}
+  const t=today(),before=superWeeks();S.weights[t]=Math.round(v*10)/10;save(true);
+  const msg=react(t);if(out)out.textContent=msg;else toast(msg);
+  if(superWeeks()>before){setTimeout(()=>{party();toast('Super həftə! Yeni məktub açıldı 💌')},1500)}
+  renderAll();return true;
+}
+function renderWeek(){
+  const w=weekInfo(Math.floor(dayIdx()/7)),T=2;
+  const loss=w.loss??0,pct=Math.max(0,Math.min(100,loss/T*100));
+  const left=7-(dayIdx()%7);
+  let m;
+  if(w.loss==null)m='Bu həftə hələ çəki yazılmayıb. Sabah səhər tərəziyə çıx 😉';
+  else if(loss>=3)m='Möhtəşəm! 3 kq-dan çox. Bu həftə sən ulduzsan 🌟';
+  else if(loss>=2.5)m='Super həftə! 2.5 kq-dan çox. Məktublar bölməsində sənin üçün əlavə məktub var 💌';
+  else if(loss>=2)m='Həftəlik hədəf tamamdır: 2 kq! Afərin!';
+  else if(loss>=1)m=`Çox yaxşı gedir! Hədəfə ${kg(T-loss)} qalıb.`;
+  else if(loss>0)m='Aşağı gedir, bu ən vacibidir. Qaydalara əməl et, nəticə gələcək.';
+  else m='Bu həftə tərəzi inadkardır. Qaydaları yoxla: çörək, şəkər, 19:00. Və bol su. Sən bacararsan 💛';
+  $('#week').innerHTML=`<p><b>${Math.floor(dayIdx()/7)+1}-ci həftə</b> · hədəf: −2 kq · ${left} gün qalıb</p><div class="bar"><i style="width:${pct}%"></i></div><p>${w.loss==null?'':`Bu həftə: <b>${loss>0?'−':'+'}${kg(Math.abs(loss))}</b>. `}${m}</p><p class="sub">İlk həftələrdə çəki tez gedir, sonra yavaşlayır. Bu normaldır.</p>`;
+}
+function renderOverall(){
+  const l=lost(),toGo=Math.max(0,cur()-S.goal);const days=dayIdx();
+  let rate=2/7;if(days>=7&&l>0)rate=l/days;
+  const eta=toGo>0?add(today(),Math.ceil(toGo/rate)):null;let etaT='';
+  if(eta){const d=pd(eta);etaT=`Bu templə hədəfə təxminən <b>${AYLAR[d.getMonth()]} ${d.getFullYear()}</b> çatacaqsan.`}
+  $('#overall').innerHTML=`<p>Başlanğıc: <b>${kg(S.startW)}</b> · İndi: <b>${kg(cur())}</b> · Hədəf: <b>${kg(S.goal)}</b></p><div class="bar"><i style="width:${Math.max(0,Math.min(100,l/(S.startW-S.goal)*100))}%"></i></div><p>${l>0?`Cəmi <b>−${kg(l)}</b>. `:''}Hədəfə <b>${kg(toGo)}</b> qalıb. ${etaT}</p>`;
+}
+function renderList(){
+  $('#wlist').innerHTML=entries().slice(-14).reverse().map(([d,w])=>{const x=pd(d);return`<li><span>${x.getDate()} ${AYLAR[x.getMonth()]}</span><b>${kg(w)}</b><button data-del="${d}" aria-label="Sil">sil</button></li>`}).join('')||'<li>Hələ qeyd yoxdur</li>';
+}
+function drawChart(){
+  const svg=$('#chart');if(!svg.clientWidth)return;const W=svg.clientWidth,H=230,L=40,R=10,T=12,B=26;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const e=entries().map(([d,w])=>[dB(S.start,d),w]).filter(x=>x[0]>=0);if(!e.length||e[0][0]>0)e.unshift([0,S.startW]);
+  const maxX=Math.max(28,(e.length?e[e.length-1][0]:0)+4);
+  const tgt=x=>Math.max(S.goal,S.startW-2*x/7);
+  const ys=[S.startW+1,...e.map(x=>x[1]),tgt(maxX)];let y0=Math.floor(Math.min(...ys)-1),y1=Math.ceil(Math.max(...ys));
+  const X=x=>L+x/maxX*(W-L-R),Y=y=>T+(y1-y)/(y1-y0)*(H-T-B);
+  const step=(y1-y0)>12?4:2;let g='';
+  for(let v=Math.ceil(y0/step)*step;v<=y1;v+=step)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${v}</text>`;
+  for(let wk=0;wk*7<=maxX;wk+=Math.max(1,Math.ceil(maxX/7/6)))g+=`<text x="${X(wk*7)}" y="${H-6}" text-anchor="middle" font-size="12" fill="var(--mute)">${wk+1}-ci h.</text>`;
+  g+=`<polyline points="${[0,maxX/4,maxX/2,3*maxX/4,maxX].map(x=>`${X(x)},${Y(tgt(x))}`).join(' ')}" fill="none" stroke="var(--mute)" stroke-dasharray="5 5" stroke-width="1.5"/>`;
+  const avg=e.map(([x])=>{const s=e.filter(q=>q[0]<=x&&q[0]>x-7);return[x,s.reduce((a,q)=>a+q[1],0)/s.length]});
+  if(avg.length>1)g+=`<polyline points="${avg.map(([x,y])=>`${X(x)},${Y(y)}`).join(' ')}" fill="none" stroke="var(--berry)" stroke-width="3.5" stroke-linejoin="round"/>`;
+  g+=e.map(([x,y])=>`<circle cx="${X(x)}" cy="${Y(y)}" r="4" fill="var(--coral)"/>`).join('');
+  if(e.length){const[x,y]=e[e.length-1];g+=`<text x="${Math.min(X(x)+8,W-R-50)}" y="${Y(y)-10}" font-size="13" font-weight="700" fill="var(--ink)">${kg(y)}</text>`}
+  svg.innerHTML=g;
+}
+const ro=new ResizeObserver(drawChart);ro.observe($('#chart'));
+function renderWeight(){const t=today();$('#wIn').value=S.weights[t]>0?S.weights[t]:'';renderWeek();renderOverall();renderList();drawChart()}
+
+/* ---------- SOS ---------- */
+let sosT=null,sosEnd=0,sosI=0;
+function sosStats(){const w=S.sosWin||0,l=S.sosLose||0;$('#sosStats').innerHTML=w||l?`Şirniyyata <b>${w} dəfə</b> qalib gəlmisən${l?`, ${l} dəfə uduzmusan`:''}. ${w>=l?'Sən daha güclüsən! 💪':'Hər dəfə yenidən cəhd et, alınacaq.'}`:'Hələ SOS istifadə olunmayıb. Şirniyyat istəyəndə düyməni bas.'}
+function sosTick(){const r=Math.max(0,sosEnd-Date.now());const s=Math.ceil(r/1000);$('#ringTxt').textContent=`${Math.floor(s/60)}:${pad(s%60)}`;$('#ringArc').setAttribute('stroke-dashoffset',540.35*(1-r/600000));
+  const k=Math.floor((600000-r)/20000);if(k!==sosI){sosI=k;$('#sosMsg').textContent=pick(SOS,S.sosSeed+k)}
+  if(r<=0){clearInterval(sosT);$('#sosMsg').textContent='10 dəqiqə keçdi! İstək zəiflədi, elə deyil? Qalib gəldin! 🏆'}}
+function sosStart(){S.sosSeed=(S.sosSeed||0)+3;sosEnd=Date.now()+600000;sosI=-1;$('#sosIdle').style.display='none';$('#sosRun').style.display='block';$('#sosRes').textContent='';
+  $('#alts').innerHTML=[0,1,2,3].map(i=>`<li>${pick(ALTS,S.sosSeed+i*2)}</li>`).join('');clearInterval(sosT);sosT=setInterval(sosTick,1000);sosTick();save()}
+function sosEndF(win){clearInterval(sosT);$('#sosRun').style.display='none';$('#sosIdle').style.display='block';const d=day();
+  if(win){S.sosWin=(S.sosWin||0)+1;d.sosWin=(d.sosWin||0)+1;party();$('#sosRes').textContent=`Qalib gəldin! 🏆 Bu, şirniyyata qarşı ${S.sosWin}-ci qələbəndir. Əmirxan səninlə fəxr edir.`}
+  else{S.sosLose=(S.sosLose||0)+1;d.sosLose=(d.sosLose||0)+1;$('#sosRes').textContent='Eybi yox, Dilarə. Bir şirniyyat bütün yolu silmir. Ən vacibi indi dayanmaqdır: 2 stəkan su iç və növbəti yeməkdən yenidən qaydalara qayıt. Sən hələ də yoldasan 💛'}
+  save();sosStats();checkBadges()}
+
+/* ---------- BADGES ---------- */
+const BADGES=[
+['start','Yola çıxdım','Tətbiqi açdın və başladın',()=>true,''],
+['w1','İlk çəki','İlk çəkini yazdın',()=>entries().length>0,''],
+['k1','−1 kq','İlk kiloqram getdi!',()=>lost()>=1,''],
+['k25','−2.5 kq','Bir torba kartof qədər 🥔',()=>lost()>=2.5,''],
+['k5','−5 kq','Bir qarpız boyda yük getdi 🍉',()=>lost()>=5,'Məktub açıldı 💌'],
+['k10','−10 kq','Kiçik uşaq qədər yük, artıq onu daşımırsan',()=>lost()>=10,'Əmirxandan sürpriz 🤫'],
+['k15','−15 kq','Dolu səyahət çamadanı qədər 🧳',()=>lost()>=15,'Əmirxandan sürpriz 🤫'],
+['k20','−20 kq','Təyyarənin baqaj limiti! ✈️',()=>lost()>=20,'Məktub açıldı 💌'],
+['k25b','−25 kq','Möhtəşəm! Dörddə bir yol qalıb',()=>lost()>=25,''],
+['k30','−30 kq','Sən artıq başqa insansan... amma eyni gözəl Dilarə',()=>lost()>=30,'Əmirxandan böyük sürpriz 🤫'],
+['goal','Hədəf!','Hədəf çəkiyə çatdın 🏁',()=>cur()<=S.goal,''],
+['s3','3 gün seriya','3 gün ardıcıl bütün qaydalar',()=>streak()>=3,''],
+['s7','7 gün seriya','Bir həftə qaydalara tam əməl',()=>streak()>=7,''],
+['s30','30 gün seriya','Bir ay! Bu artıq vərdişdir',()=>streak()>=30,''],
+['wa7','Su pərisi','7 gün su hədəfi',()=>countDays(d=>d.water>=S.water)>=7,''],
+['t7','Tapşırıq ustası','7 tapşırıq yerinə yetirildi',()=>countDays(d=>d.task)>=7,''],
+['sos1','İlk qələbə','Şirniyyata ilk dəfə "yox" dedin',()=>(S.sosWin||0)>=1,''],
+['sos10','Şirniyyat qalibi','10 dəfə şirniyyata qalib',()=>(S.sosWin||0)>=10,''],
+['wk2','Hədəf həftəsi','Bir həftədə −2 kq',()=>weeks().some(w=>w.loss!=null&&w.loss>=2),''],
+['wk25','Super həftə','Bir həftədə −2.5 kq və daha çox',()=>superWeeks()>=1,'']
+];
+function checkBadges(){if(!S)return;S.badges=S.badges||{};let nw=[];for(const[id,t,,f]of BADGES){if(!S.badges[id]&&f()){S.badges[id]=today();nw.push(t)}}
+  if(nw.length){save();if(nw.some(t=>t!=='Yola çıxdım')){party();toast('Yeni nişan: '+nw.join(', ')+' 🏅')}}}
+function renderBadges(){$('#badges').innerHTML=BADGES.map(([id,t,s,,rw],i)=>{const on=S.badges&&S.badges[id];return`<div class="badge${on?' on':''}"><div class="ic">${on?'★':i+1}</div><b>${t}</b><span>${s}</span>${rw?`<span class="rw">Mükafat: ${rw}</span>`:''}</div>`}).join('')}
+
+/* ---------- LETTERS ---------- */
+function renderLetters(){
+  const l=lost();let h='';
+  for(const x of LETTERS){const need=x.kg;const open=l>=need;
+    h+=`<div class="letter${open?' open':''}"><h3>💌 ${x.title}</h3>${open?(x.text?`<p>${x.text}</p>`:`<p>Təbriklər, Dilarə! Bu məktub tezliklə burada olacaq ✍️</p>`):`<p class="lock">Bağlıdır. Açılmasına ${kg(Math.max(0,need-l))} qalıb.</p>`}</div>`}
+  const sw=superWeeks();
+  h+=`<h2 style="margin-top:22px">Super həftə məktubları</h2><p class="sub">Bir həftədə 2.5 kq və daha çox arıqlayanda yeni məktub açılır.</p>`;
+  BONUS.forEach((t,i)=>{h+=`<div class="letter${i<sw?' open':''}"><h3>✨ Super həftə #${i+1}</h3>${i<sw?`<p>${t}</p>`:'<p class="lock">Bağlıdır. Bir super həftə lazımdır.</p>'}</div>`});
+  $('#letters').innerHTML=h;
+}
+
+function renderAll(){if(!S)return;checkBadges();renderHome();renderWeight();sosStats();renderBadges();renderLetters()}
+
+/* ---------- EVENTS ---------- */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.v&&b.parentElement.id==='tabs'){document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('act',x===b));document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('act',s.id==='v-'+b.dataset.v));scrollTo(0,0);if(b.dataset.v==='weight')drawChart();return}
+  if(b.dataset.a){const d=day();d[b.dataset.a]=b.dataset.v==='1';save();renderCheckin();return}
+  if(b.dataset.g!=null){const i=+b.dataset.g,d=day();setWater(d.water===i+1?i:i+1);return}
+  if(b.dataset.del){delete S.weights[b.dataset.del];save();renderAll();return}
+  switch(b.id){
+    case'wPlus':setWater(day().water+1);break;
+    case'wMinus':setWater(day().water-1);break;
+    case'tDone':day().task=true;save();party();toast('Tapşırıq tamamdır! 💪');renderTask();renderRules();checkBadges();break;
+    case'tSkip':day().taskShift=(day().taskShift||0)+1;save();renderTask();break;
+    case'qWs':saveWeight($('#qW').value,$('#ciR'));break;
+    case'wSave':saveWeight($('#wIn').value,$('#wReact'));break;
+    case'sosStart':sosStart();break;
+    case'sosWin':sosEndF(true);break;
+    case'sosLose':sosEndF(false);break;
+    case'openSet':$('#sStart').value=S.startW;$('#sGoal').value=S.goal;$('#sDate').value=S.start;$('#sWater').value=S.water;$('#sMsg').textContent='';storeNote();$('#set').classList.add('show');break;
+    case'sClose':$('#set').classList.remove('show');break;
+    case'sSave':{const a=parseFloat(String($('#sStart').value).replace(',','.')),g=parseFloat(String($('#sGoal').value).replace(',','.')),d=$('#sDate').value,w=parseInt($('#sWater').value);
+      if(!(a>40&&g>40&&g<a&&/^\d{4}-\d\d-\d\d$/.test(d))){$('#sMsg').textContent='Rəqəmləri yoxla: hədəf başlanğıcdan az olmalıdır.';break}
+      S.startW=a;S.goal=g;S.start=d;S.water=w>=4&&w<=16?w:10;save(true);renderAll();$('#set').classList.remove('show');toast('Yadda saxlandı');break}
+    case'sReset':if(b.dataset.c){localStorage.removeItem(KEY);S=null;(ref?ref.delete().catch(()=>{}):Promise.resolve()).then(()=>location.reload())}else{b.dataset.c=1;b.textContent='Əminsən? Yenə bas';b.className='cor'}break;
+    case'oGo':{const a=parseFloat(String($('#oStart').value).replace(',','.')),gv=$('#oGoal').value,g=gv?parseFloat(String(gv).replace(',','.')):Math.round((a-30)*10)/10,d=$('#oDate').value||today();
+      if(!(a>40&&a<250)){$('#oMsg').textContent='Zəhmət olmasa bu günkü çəkini yaz (məs. 110.5).';break}if(!(g>40&&g<a)){$('#oMsg').textContent='Hədəf çəki başlanğıc çəkidən az olmalıdır.';break}S={v:1,startW:a,goal:g,start:d,water:10,weights:{},days:{},badges:{},sosWin:0,sosLose:0,sosSeed:0};save(true);$('#onb').classList.remove('show');renderAll();party();toast('Yol başladı! Uğurlar, Dilarə 💛');break}
+  }
+});
+document.addEventListener('change',e=>{const r=e.target.dataset.r;if(r){const d=day();d.rules=d.rules||{};d.rules[r]=e.target.checked;save();renderRules();renderStats();checkBadges()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'){if(e.target.id==='qW')$('#qWs').click();if(e.target.id==='wIn')$('#wSave').click()}});
+
+try{localStorage.setItem(KEY+'-t','1');lsOk=localStorage.getItem(KEY+'-t')==='1'}catch(e){lsOk=false}
+let synced=false;function needOnb(){if(!S){$('#onb').classList.add('show');$('#greet').textContent='Salam, Dilarə'}}
+if(S){renderAll();storeNote()}else{$('#greet').textContent='Yüklənir...';setTimeout(needOnb,5000)}
+setInterval(()=>{if(S){renderClock();const p=period();if(p!==renderAll._p){renderAll._p=p;renderHome()}}},60000);renderAll._p=period();
+
+/* ---------- SYNC (private per person) ---------- */
+(async()=>{try{
+  const c=self.claude;if(!c||!c.use)return needOnb();
+  const db=await c.use('db'),user=await c.use('user');if(!db||!user)return needOnb();
+  const id=await user.id();if(!id)return needOnb();
+  ref=db.doc('data/users/'+id+'/state');storeNote();
+  const snap=await Promise.race([ref.get(),new Promise((_,r)=>setTimeout(()=>r(0),10000))]);
+  if(snap.exists){const r=JSON.parse(JSON.stringify(snap.data()));if(r&&r.v&&(!S||(r.updated||0)>(S.updated||0))){S=r;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}$('#onb').classList.remove('show');renderAll();return}}
+  if(S&&!(snap.metadata&&snap.metadata.fromCache))push();
+  needOnb();
+}catch(e){needOnb()}})();
+}
+</script>
+</body>
+</html>
